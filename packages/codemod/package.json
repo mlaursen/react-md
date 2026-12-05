@@ -53,9 +53,9 @@
     "@inquirer/rawlist": "^5.4.0",
     "@inquirer/search": "^4.4.0",
     "commander": "^15.1.0",
-    "glob": "^14.0.6",
+    "glob": "^14.0.7",
     "jscodeshift": "^17.4.0",
-    "postcss": "^8.5.33",
+    "postcss": "^8.5.34",
     "postcss-scss": "^4.0.9",
     "postcss-value-parser": "^4.2.0"
   },
