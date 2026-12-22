@@ -275,6 +275,24 @@ describe("Select", () => {
     expect(() => screen.getByRole("listbox")).toThrow();
   });
 
+  it("should not change the value if it becomes disabled while open", async () => {
+    const onChange = vi.fn();
+    const { user, select, selectInput, rerender } = render({
+      defaultValue: "a",
+      onChange,
+    });
+
+    await user.click(select);
+    expect(screen.getByRole("listbox", { name: "Select" })).toBeInTheDocument();
+
+    rerender({ defaultValue: "a", disabled: true, onChange });
+    await user.click(screen.getByRole("option", { name: "Option 2" }));
+
+    expect(onChange).not.toHaveBeenCalled();
+    expect(selectInput).toHaveValue("a");
+    expect(select).toHaveTextContent(/Option 1/);
+  });
+
   it("should open the listbox and focus the last element when the arrow up key is pressed unless there is a value", async () => {
     const { user, select, selectInput } = render();
     act(() => {

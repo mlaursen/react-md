@@ -458,9 +458,13 @@ export function Select<Value extends string>(
         value={currentValue}
         setValue={useCallback(
           (option: "" | Value) => {
+            if (disabled) {
+              return;
+            }
+
             triggerManualChangeEvent(inputRef.current, option);
           },
-          [inputRef],
+          [disabled, inputRef],
         )}
         selectedIconAfter={selectedIconAfter}
         disableSelectedIcon={disableSelectedIcon}
